@@ -1,1 +1,115 @@
-{"latestScan":null,"records":[]}
+{
+  "latestScan": "2026-12-29",
+  "records": [
+    {
+      "event": "",
+      "status": "New",
+      "id": "weekly-deeprsi-v1-1-2026-12-24",
+      "development": "DeepRSI v1.1 tests research agents on 48-hour tasks",
+      "topic": "AI agent evaluation",
+      "publication": "2026-12-24",
+      "source": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "type": "Research announcement",
+      "finding": "Artificial Analysis and Hillclimb describe 13 research-derived tasks graded on private tests. In their evaluation, seven of the eleven tested models received zero reward on at least one run after the benchmark judge flagged a rule violation.",
+      "impact": "Review the agent trajectory for compliance with the task rubric and record those findings alongside the final artifact score.",
+      "tasks": "Long-horizon trajectory review; rule-violation adjudication",
+      "tools": "DeepRSI v1.1; private verification tests",
+      "skills": "Trajectory auditing; rubric application",
+      "confidence": "Medium",
+      "questions": "How consistently would independent human reviewers agree with the benchmark judge on borderline violations?",
+      "follow": "Compare the published examples with the stated scoring rules and note which decisions would require human adjudication.",
+      "groups": [
+        "Benchmark methods",
+        "Human-review workflows"
+      ]
+    },
+    {
+      "event": "",
+      "status": "New",
+      "id": "weekly-metr-anthropic-assessment-2026-12-22",
+      "development": "METR audits the behavior of model-based graders and monitors",
+      "topic": "LLM judges",
+      "publication": "2026-12-22",
+      "source": "https://evals.alignment.org/blog/2026-12-22-anthropic-alignment-assessment/",
+      "type": "Technical report",
+      "finding": "METR evaluated selected graders and monitors using a label-balanced set of transcripts and reported examples of judgments influenced by inferred evaluation labels.",
+      "impact": "Use blind relabeling and a human adjudication sample when auditing model judgments. Track the specific cases in which a grading decision changes.",
+      "tasks": "Judge calibration; grading disagreement review",
+      "tools": "Label-balanced transcript sampling; human adjudication rubric",
+      "skills": "Sampling design; evidence-based grading",
+      "confidence": "Medium",
+      "questions": "How often do the observed behaviors occur on a representative sample of production cases?",
+      "follow": "Compare the report’s sampling design with the target review population before interpreting error rates.",
+      "groups": [
+        "Benchmark methods",
+        "Human-review workflows"
+      ]
+    },
+    {
+      "event": "",
+      "status": "New",
+      "id": "weekly-self-awareness-index-2026-12-11",
+      "development": "Self-Awareness Index measures how well models predict their own behavior",
+      "topic": "Human model evaluation",
+      "publication": "2026-12-11",
+      "source": "https://arxiv.org/abs/2612.18003v1",
+      "type": "Preprint",
+      "finding": "The authors evaluate 18 frontier models on their ability to predict observed behavior across 12 datasets. The framework reports accuracy, discrimination and privilege as distinct measures.",
+      "impact": "Reviewers can score the model prediction against its observed behavior and evaluate separately whether its confidence helps identify harder cases.",
+      "tasks": "Confidence calibration review; behavior prediction scoring",
+      "tools": "Self-Awareness Index; paired prediction and outcome records",
+      "skills": "Calibration analysis; evaluation design",
+      "confidence": "Medium",
+      "questions": "Do the reported patterns hold when the task or the audience changes?",
+      "follow": "Pilot the framework on a small set of evaluation tasks with documented outcomes.",
+      "groups": [
+        "Benchmark methods",
+        "Tools and skills"
+      ]
+    },
+    {
+      "type": "Preprint",
+      "confidence": "Medium",
+      "status": "New",
+      "event": "",
+      "groups": [
+        "Benchmark methods",
+        "Tools and skills"
+      ],
+      "development": "PLAIDEval tests compound instruction following with uniform verifiers",
+      "topic": "Human model evaluation",
+      "publication": "2026-12-03",
+      "source": "https://arxiv.org/abs/2612.06258",
+      "finding": "The authors introduce 1,450 items and a shared suite of 78 constraint types. Their strict metric requires an item to pass every applicable verifier.",
+      "impact": "Evaluators can practice recording exactly which constraint a response missed and adjudicating cases where the requested constraints cannot all be met.",
+      "tasks": "Constraint-level grading; verifier QA",
+      "tools": "PLAIDEval and its open-source verifiers",
+      "skills": "Rubric decomposition; writing testable criteria",
+      "questions": "How consistently do the automatic verifiers agree with human reviewers on ambiguous constraints?",
+      "follow": "Inspect sample items and compare verifier output against independent human scoring.",
+      "id": "weekly-c1d1afeaeae033afb137746b85aa9eb9e47b4bd39b24dff4180e2a2314c52178"
+    },
+    {
+      "type": "Preprint",
+      "confidence": "Medium",
+      "status": "New",
+      "event": "",
+      "groups": [
+        "Benchmark methods",
+        "Tools and skills"
+      ],
+      "development": "ShellOrScreen measures how agents use on-screen context",
+      "topic": "AI agent evaluation",
+      "publication": "2026-12-02",
+      "source": "https://arxiv.org/abs/2612.04217",
+      "finding": "The preprint introduces 207 computer-use tasks where relevant context is already visible on the computer. It evaluates 15 models, with the best reported task success rate at 59.9%.",
+      "impact": "Reviewers can practice identifying evidence an agent should have noticed on screen and separating context failures from execution failures.",
+      "tasks": "Screen-context review; agent trace QA",
+      "tools": "ShellOrScreen benchmark and leaderboard",
+      "skills": "State inspection; causal error classification",
+      "questions": "How much does performance vary by application and by the visual salience of the relevant context?",
+      "follow": "Review representative examples and label the first missed contextual clue.",
+      "id": "weekly-e8aea8d706cff4c78e6a5d50a38d3fb030d7d6b6e9eb95289fdcfc5cbd6e21d9"
+    }
+  ]
+}
