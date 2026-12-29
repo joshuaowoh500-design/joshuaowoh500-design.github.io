@@ -80,7 +80,7 @@ function render(){
  const sort=el("sort").value;
  const rows=records.filter(r=>(!topic||r.topic===topic)&&(!query||Object.values(r).join(" ").toLowerCase().includes(query)));
  rows.sort((a,b)=>sort==="name"?a.development.localeCompare(b.development):!a.publication||!b.publication?Number(!a.publication)-Number(!b.publication):(sort==="old"?1:-1)*a.publication.localeCompare(b.publication));
- el("rows").innerHTML=rows.map(r=>'<tr><td><button class="record-link" data-record="'+escape(r.id)+'">'+escape(r.development)+'</button><small>'+escape(r.type)+'</small></td><td>'+escape(r.topic)+'</td><td>'+escape(r.publication)+'</td><td>'+pill(r.confidence)+'</td><td>'+pill(r.status)+'</td></tr>').join("")||'<tr><td colspan="5">No records match this view and its filters.</td></tr>';
+ el("rows").innerHTML=rows.map(r=>'<tr role="row"><td role="cell"><button class="record-link" data-record="'+escape(r.id)+'">'+escape(r.development)+'</button><small>'+escape(r.type)+'</small></td><td role="cell" data-label="Topic">'+escape(r.topic)+'</td><td role="cell" data-label="Published"><time datetime="'+escape(r.publication)+'">'+escape(r.publication)+'</time></td><td role="cell" data-label="Confidence">'+pill(r.confidence)+'</td><td role="cell" data-label="Review status">'+pill(r.status)+'</td></tr>').join("")||'<tr role="row"><td role="cell" colspan="5">No records match this view and its filters.</td></tr>';
  el("count").textContent=rows.length+" "+(rows.length===1?"development":"developments");
 }
 function showRecord(r){
@@ -126,7 +126,7 @@ async function loadWeeklyFeed(){
    render();
    if(isHome)renderLatestResearch();
   }
-  if(isHome)el("feed-status").textContent=feed.latestScan?"Weekly research feed · Last scan "+feed.latestScan:"View the latest feed on the original Eval Signal site";
+  if(isHome)el("feed-status").textContent=feed.latestScan?"Weekly research feed · Last scan "+feed.latestScan:"Weekly research feed · Awaiting first scan";
  }catch{if(isHome)el("feed-status").textContent="Weekly research feed is temporarily unavailable. Published research records are still available."}
 }
 loadWeeklyFeed();
