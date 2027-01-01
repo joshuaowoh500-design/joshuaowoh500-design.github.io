@@ -11,3 +11,23 @@ body{font:10.5pt/1.38 DM;color:#111f3a;print-color-adjust:exact}section{width:10
 }
 @media screen and (max-width:780px){.photo{width:min(20vw,92px)}.hero h1{font-size:min(9.3vw,66px)}.hero .label{max-width:70%}.hero h2{margin-top:26px}.actions a{min-height:44px;display:flex;align-items:center}.job,.project,.grid,.facts{grid-template-columns:minmax(0,1fr)}}
 @media screen and (min-width:781px) and (max-width:960px){nav{gap:12px;font-size:.85rem}.brand{font-size:1rem}.hero{grid-template-columns:1.6fr 1fr}.flow .branches{flex-direction:column}}
+.end .ai-cert-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(22px,3vw,42px)}
+.ai-cert-grid .item{display:flex;flex-direction:column;min-width:0}
+.ai-cert-grid .small{overflow-wrap:anywhere}
+.ai-cert-grid .certificate-image{display:flex;align-items:center;margin: auto 0 0;padding:18px 0 4px}
+.ai-cert-grid img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.ai-cert-grid p:last-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 9px;font-size:1rem}
+@media screen and (min-width:961px){
+ .ai-cert-grid .item h3{min-height:3.2em}
+ .ai-cert-grid img{aspect-ratio:1910/1182;object-fit:contain}
+ .ai-cert-grid img[src="micro1-certificate.webp"]{background:#000}
+}
+@media screen and (max-width:960px){
+ .end .ai-cert-grid{grid-template-columns:minmax(0,1fr);row-gap:32px}
+ .ai-cert-grid .certificate-image{width:min(100%,480px)}
+}
+@media screen and (min-width:701px) and (max-width:960px){
+ .ai-cert-grid .item{display:grid;grid-template-columns:1fr 42%;column-gap:28px;align-content:start}
+ .ai-cert-grid .certificate-image{grid-column:2;grid-row:1/6;width:100%;margin:0;padding:0;align-self:center}
+}
+@media print{.end .ai-cert-grid,.ai-cert-grid .item,.ai-cert-grid p:last-child{display:block}.ai-cert-grid .certificate-image{display:none}}
